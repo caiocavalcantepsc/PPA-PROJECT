@@ -1,0 +1,49 @@
+{% extends 'index.html' %}
+
+{% block title %}
+<title>Cadastro de Aluno</title>
+{% endblock %}
+
+{% block body %}
+<div class="container">
+    <div class="row mt-4">
+        <h1 class="mt-5">Cadastro de Aluno</h1>
+    </div>
+    <div class="row">
+        <form action="" method="post" class="row">
+            {{ form.csrf_token }}
+
+            <div class="mb-3">
+                {{ form.nome.label() }}
+                {{ form.nome(class="form-control") }}
+            </div>
+
+            <div class="mb-3">
+                {{ form.email.label() }}
+                {{ form.email(class="form-control") }}
+            </div>
+
+            <div class="mb-3">
+                {{ form.nome_social.label() }}
+                {{ form.nome_social(class="form-control") }}
+                <small class="text-muted">Como você quer ser chamado(a)?</small>
+            </div>
+
+            <div class="mb-3">
+                {{ form.senha.label() }}
+                {{ form.senha(class="form-control") }}
+            </div>
+
+            <div class="mb-3">
+                {{ form.confirmacao_senha.label() }}
+                {{ form.confirmacao_senha(class="form-control") }}
+            </div>
+
+            {{ form.btnSubmit(class="btn btn-primary mt-3") }}
+
+        </form>
+        <br>
+        <p>Já tem cadastro? <a href="{{ url_for('login') }}">Faça login</a></p>
+    </div>
+</div>
+{% endblock %}

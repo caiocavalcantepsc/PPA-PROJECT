@@ -1,4 +1,4 @@
-from estudo import app
+from ppa import app
 
 if __name__=='__main__':
     app.run(debug=True)

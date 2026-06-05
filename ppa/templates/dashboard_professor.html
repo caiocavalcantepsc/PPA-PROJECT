@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Professor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Olá, Prof. {{ current_user.nome }}!</h1>
+        <a href="{{ url_for('logout') }}" class="btn btn-danger">Sair</a>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Minhas Matérias</h5>
+                    <a href="{{ url_for('criar_materia') }}" class="btn btn-success mb-3">+ Criar Nova Matéria</a>
+                    
+                    {% if materias %}
+                    <div class="list-group">
+                        {% for materia in materias %}
+                        <a href="{{ url_for('ver_materia', id=materia.id_materia) }}" class="list-group-item list-group-item-action">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>{{ materia.materia }}</strong>
+                                    {% if materia.codigo_sala %}
+                                    <br><small class="text-muted">Sala: {{ materia.codigo_sala }}</small>
+                                    {% endif %}
+                                </div>
+                                <span class="badge bg-primary rounded-pill">{{ materia.atividades|length }} atividades</span>
+                            </div>
+                        </a>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="text-muted">Você ainda não criou nenhuma matéria. Clique no botão acima para começar!</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,1 +1,1 @@
-from estudo import app
+from ppa import app

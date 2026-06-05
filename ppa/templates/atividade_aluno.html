@@ -1,0 +1,61 @@
+{% extends 'index.html' %}
+
+{% block title %}
+<title>Responder Atividade</title>
+{% endblock %}
+
+{% block body %}
+<div class="container">
+    <div class="row mt-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <h1>{{ atividade.tipo }} - {{ atividade.materia.materia }}</h1>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Voltar</a>
+        </div>
+        <hr>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <strong>Descrição da Atividade</strong>
+                </div>
+                <div class="card-body">
+                    <p>{{ atividade.descricao }}</p>
+                    <p><strong>Nota máxima:</strong> {{ atividade.nota }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <strong>Sua Resposta</strong>
+                </div>
+                <div class="card-body">
+                    <form action="" method="post">
+                        {{ form.csrf_token }}
+                        
+                        <div class="mb-3">
+                            {{ form.resposta.label() }}
+                            {{ form.resposta(class="form-control", rows="8", placeholder="Digite sua resposta aqui...") }}
+                        </div>
+
+                        {% if desempenho and desempenho.status == 'Concluida' %}
+                        <div class="alert alert-info">
+                            <strong>Você já respondeu esta atividade!</strong><br>
+                            Sua nota: {{ desempenho.nota or 'Aguardando correção' }}<br>
+                            Status: {{ desempenho.status }}
+                        </div>
+                        {% else %}
+                        {{ form.btnSubmit(class="btn btn-success") }}
+                        {% endif %}
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

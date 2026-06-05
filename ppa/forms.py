@@ -1,0 +1,89 @@
+from flask_wtf import FlaskForm
+from wtforms import StringField, SubmitField, PasswordField, SelectField, TextAreaField, FloatField
+from wtforms.validators import DataRequired, Email, ValidationError, EqualTo
+from ppa.models import Aluno, Professor
+from ppa import db, bcrypt
+from wtforms import TextAreaField
+
+class CadastroProfessorForm(FlaskForm):
+    nome = StringField('Nome', validators=[DataRequired()])
+    email = StringField('E-mail', validators=[DataRequired(), Email()])
+    nome_social = StringField('Nome Social')
+    senha = PasswordField('Senha', validators=[DataRequired()])
+    confirmacao_senha = PasswordField('Confirmação senha', validators=[DataRequired(), EqualTo('senha')])
+    btnSubmit = SubmitField('Cadastrar Professor')
+
+    def validate_email(self, email):
+        if Professor.query.filter_by(email=email.data).first():
+            raise ValidationError('E-mail já cadastrado')
+
+    def save(self):
+        senha_hash = bcrypt.generate_password_hash(self.senha.data.encode('utf-8'))
+        
+        professor = Professor(
+            nome=self.nome.data,
+            email=self.email.data,
+            nome_social=self.nome_social.data or self.nome.data,
+            senha=senha_hash
+        )
+        
+        db.session.add(professor)
+        db.session.commit()
+        return professor
+    
+class RespostaForm(FlaskForm):
+    resposta = TextAreaField('Sua Resposta', validators=[DataRequired()])
+    btnSubmit = SubmitField('Enviar Resposta')
+
+class CadastroAlunoForm(FlaskForm):
+    nome = StringField('Nome', validators=[DataRequired()])
+    email = StringField('E-mail', validators=[DataRequired(), Email()])
+    nome_social = StringField('Nome Social')
+    senha = PasswordField('Senha', validators=[DataRequired()])
+    confirmacao_senha = PasswordField('Confirmação senha', validators=[DataRequired(), EqualTo('senha')])
+    btnSubmit = SubmitField('Cadastrar Aluno')
+
+    def validate_email(self, email):
+        if Aluno.query.filter_by(email=email.data).first():
+            raise ValidationError('E-mail já cadastrado')
+
+    def save(self):
+        senha_hash = bcrypt.generate_password_hash(self.senha.data.encode('utf-8'))
+        
+        aluno = Aluno(
+            nome=self.nome.data,
+            email=self.email.data,
+            nome_social=self.nome_social.data or self.nome.data,
+            senha=senha_hash
+        )
+        
+        db.session.add(aluno)
+        db.session.commit()
+        return aluno
+
+class LoginForm(FlaskForm):
+    email = StringField('E-mail', validators=[DataRequired(), Email()])
+    senha = PasswordField('Senha', validators=[DataRequired()])
+    tipo_usuario = SelectField('Tipo de Usuário', choices=[('aluno', 'Aluno'), ('professor', 'Professor')], validators=[DataRequired()])
+    btnSubmit = SubmitField('Login')
+
+    def login(self):
+        if self.tipo_usuario.data == 'professor':
+            user = Professor.query.filter_by(email=self.email.data).first()
+        else:
+            user = Aluno.query.filter_by(email=self.email.data).first()
+        
+        if user and bcrypt.check_password_hash(user.senha, self.senha.data.encode('utf-8')):
+            return user
+        return None
+
+class MateriaForm(FlaskForm):
+    materia = StringField('Nome da Matéria', validators=[DataRequired()])
+    codigo_sala = StringField('Código da Sala')
+    btnSubmit = SubmitField('Criar Matéria')
+
+class AtividadeForm(FlaskForm):
+    tipo = SelectField('Tipo', choices=[('Formulario', 'Formulário'), ('Avaliacao', 'Avaliação'), ('Complementar', 'Complementar')], validators=[DataRequired()])
+    descricao = TextAreaField('Descrição', validators=[DataRequired()])
+    nota = FloatField('Nota Máxima', validators=[DataRequired()])
+    btnSubmit = SubmitField('Criar Atividade')

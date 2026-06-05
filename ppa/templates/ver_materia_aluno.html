@@ -1,0 +1,48 @@
+{% extends 'index.html' %}
+
+{% block title %}
+<title>{{ materia.materia }} - Aluno</title>
+{% endblock %}
+
+{% block body %}
+<div class="container">
+    <div class="row mt-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <h1>{{ materia.materia }}</h1>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Voltar</a>
+        </div>
+        <p>Professor: <strong>{{ materia.professor.nome }}</strong></p>
+        <p>Código da sala: <strong>{{ materia.codigo_sala }}</strong></p>
+        <hr>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Atividades Disponíveis</h5>
+                    
+                    {% if atividades %}
+                    <div class="list-group">
+                        {% for atividade in atividades %}
+                        <div class="list-group-item">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>{{ atividade.tipo }}</strong>
+                                    <br><small>{{ atividade.descricao[:100] }}...</small>
+                                    <br><small class="text-muted">Nota máxima: {{ atividade.nota }}</small>
+                                </div>
+                                <a href="{{ url_for('responder_atividade', id=atividade.id_atividade) }}" class="btn btn-sm btn-success">Responder</a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="text-muted">Nenhuma atividade disponível ainda.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
