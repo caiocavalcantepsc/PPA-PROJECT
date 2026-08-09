@@ -1,0 +1,135 @@
+{% extends 'index.html' %}
+
+{% block title %}
+<title>Meu Progresso</title>
+{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>📊 Meu Progresso</h1>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Voltar</a>
+    </div>
+
+    <!-- Cards de estatísticas -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-center bg-primary text-white shadow">
+                <div class="card-body">
+                    <h2>{{ progresso.total_xp }}</h2>
+                    <p class="mb-0">XP Total</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center bg-success text-white shadow">
+                <div class="card-body">
+                    <h2>{{ progresso.nivel }}</h2>
+                    <p class="mb-0">Nível</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center bg-warning text-dark shadow">
+                <div class="card-body">
+                    <h2>🔥 {{ progresso.streak_dias }}</h2>
+                    <p class="mb-0">Dias consecutivos</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center bg-info text-white shadow">
+                <div class="card-body">
+                    <h2>❤️ {{ progresso.vidas }}</h2>
+                    <p class="mb-0">Vidas</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barra de progresso para próximo nível -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h5>Próximo nível</h5>
+                    {% set xp_proximo_nivel = (progresso.nivel * 100) %}
+                    {% set xp_atual = progresso.total_xp %}
+                    {% set porcentagem = (xp_atual / xp_proximo_nivel) * 100 %}
+                    <div class="progress" style="height: 20px;">
+                        <div class="progress-bar bg-success">
+                            {{ porcentagem }}%
+                            <br>
+                            {{ xp_atual }} / {{ xp_proximo_nivel }} XP
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Estatísticas detalhadas -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-secondary text-white">
+                    <strong>📈 Estatísticas de Estudo</strong>
+                </div>
+                <div class="card-body">
+                    <table class="table">
+                        <tr>
+                            <th>Atividades concluídas:</th>
+                            <td>{{ progresso.total_atividades_concluidas }}</td>
+                        </tr>
+                        <tr>
+                            <th>Total de acertos:</th>
+                            <td class="text-success">{{ progresso.total_acertos }}</td>
+                        </tr>
+                        <tr>
+                            <th>Total de erros:</th>
+                            <td class="text-danger">{{ progresso.total_erros }}</td>
+                        </tr>
+                        <tr>
+                            <th>Taxa de acerto:</th>
+                            {% set total = progresso.total_acertos + progresso.total_erros %}
+                            {% if total > 0 %}
+                                {% set taxa = (progresso.total_acertos / total) * 100 %}
+                                <td>{{ "%.1f"|format(taxa) }}%</td>
+                            {% else %}
+                                <td>0%</td>
+                            {% endif %}
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-warning text-dark">
+                    <strong>🏆 Conquistas</strong>
+                </div>
+                <div class="card-body">
+                    {% if conquistas %}
+                        <div class="row">
+                            {% for aluno_conquista in conquistas %}
+                                <div class="col-md-6 mb-2">
+                                    <div class="d-flex align-items-center">
+                                        <span class="fs-1 me-2">{{ aluno_conquista.conquista.icone or '🏅' }}</span>
+                                        <div>
+                                            <strong>{{ aluno_conquista.conquista.nome }}</strong>
+                                            <br><small class="text-muted">{{ aluno_conquista.conquista.descricao }}</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="text-muted">Nenhuma conquista ainda. Continue estudando!</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

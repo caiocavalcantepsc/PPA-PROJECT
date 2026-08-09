@@ -32,7 +32,7 @@
                                     <br><small>{{ atividade.descricao[:100] }}...</small>
                                     <br><small class="text-muted">Nota máxima: {{ atividade.nota }}</small>
                                 </div>
-                                <a href="{{ url_for('responder_atividade', id=atividade.id_atividade) }}" class="btn btn-sm btn-success">Responder</a>
+                                <a href="{{ url_for('iniciar_atividade', id=atividade.id_atividade) }}" class="btn btn-sm btn-success">🎯 Iniciar</a>
                             </div>
                         </div>
                         {% endfor %}
