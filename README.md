@@ -1,4 +1,4 @@
-# 📚 P.A.D. - Plataforma de Agendamento Discente
+# Projeto De PPA
 
 Plataforma educacional para ensino de Física, onde professores criam matérias, módulos e perguntas, e alunos respondem e acompanham seu desempenho.
 
