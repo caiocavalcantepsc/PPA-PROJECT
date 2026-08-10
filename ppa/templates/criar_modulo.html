@@ -1,13 +1,13 @@
 {% extends 'index.html' %}
 
 {% block title %}
-<title>Criar Atividade</title>
+<title>Criar Módulo</title>
 {% endblock %}
 
 {% block body %}
 <div class="container">
     <div class="row mt-4">
-        <h1 class="mt-5">Criar Nova Atividade</h1>
+        <h1 class="mt-5">Criar Novo Módulo</h1>
         <a href="{{ url_for('ver_materia', id=materia.id_materia) }}" class="btn btn-secondary mb-3" style="width: auto;">Voltar para Matéria</a>
     </div>
     <div class="row">
@@ -15,21 +15,15 @@
             {{ form.csrf_token }}
 
             <div class="mb-3">
-                {{ form.tipo.label() }}
-                {{ form.tipo(class="form-select") }}
-                <small class="text-muted">Formulário = questões objetivas, Avaliação = prova, Complementar = exercícios extras</small>
+                {{ form.nome.label() }}
+                {{ form.nome(class="form-control") }}
+                <small class="text-muted">Ex: Cinemática, Termologia, Ondulatória, etc.</small>
             </div>
 
             <div class="mb-3">
                 {{ form.descricao.label() }}
                 {{ form.descricao(class="form-control", rows="5") }}
-                <small class="text-muted">Descreva a atividade, instruções, questões, etc.</small>
-            </div>
-
-            <div class="mb-3">
-                {{ form.nota.label() }}
-                {{ form.nota(class="form-control") }}
-                <small class="text-muted">Nota máxima da atividade (ex: 10.0)</small>
+                <small class="text-muted">Descreva o conteúdo do módulo</small>
             </div>
 
             {{ form.btnSubmit(class="btn btn-primary mt-3") }}

@@ -1,14 +1,14 @@
 {% extends 'index.html' %}
 
 {% block title %}
-<title>{{ materia.materia }}</title>
+<title>{{ materia.nome_materia }}</title>
 {% endblock %}
 
 {% block body %}
 <div class="container">
     <div class="row mt-4">
         <div class="d-flex justify-content-between align-items-center">
-            <h1>{{ materia.materia }}</h1>
+            <h1>{{ materia.nome_materia }}</h1>
             <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Voltar</a>
         </div>
         <p>Código da sala: <strong>{{ materia.codigo_sala }}</strong></p>
@@ -20,26 +20,29 @@
             <div class="card">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h5 class="card-title">Atividades</h5>
-                        <a href="{{ url_for('criar_atividade', materia_id=materia.id_materia) }}" class="btn btn-success">+ Nova Atividade</a>
+                        <h5 class="card-title">Módulos</h5>
+                        <a href="{{ url_for('criar_modulo', materia_id=materia.id_materia) }}" class="btn btn-success">+ Novo Módulo</a>
                     </div>
                     
-                    {% if atividades %}
+                    {% if modulos %}
                     <div class="list-group">
-                        {% for atividade in atividades %}
+                        {% for modulo in modulos %}
                         <div class="list-group-item">
                             <div class="d-flex justify-content-between align-items-center">
                                 <div>
-                                    <strong>{{ atividade.tipo }}</strong> - {{ atividade.descricao[:100] }}
-                                    <br><small class="text-muted">Nota máxima: {{ atividade.nota }}</small>
+                                    <strong>{{ modulo.nome }}</strong>
+                                    <br><small class="text-muted">{{ modulo.descricao[:100] }}</small>
                                 </div>
-                                <a href="{{ url_for('ver_atividade', id=atividade.id_atividade) }}" class="btn btn-sm btn-primary">Ver Detalhes</a>
+                                <div class="d-flex gap-2">
+                                    <a href="{{ url_for('ver_modulo', id=modulo.id_modulo) }}" class="btn btn-sm btn-primary">Ver Detalhes</a>
+                                    <a href="{{ url_for('criar_pergunta', modulo_id=modulo.id_modulo) }}" class="btn btn-sm btn-success">+ Pergunta</a>
+                                </div>
                             </div>
                         </div>
                         {% endfor %}
                     </div>
                     {% else %}
-                    <p class="text-muted">Nenhuma atividade criada ainda.</p>
+                    <p class="text-muted">Nenhum módulo criado ainda.</p>
                     {% endif %}
                 </div>
             </div>

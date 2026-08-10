@@ -29,7 +29,7 @@
                                     <strong>{{ matricula.materia.materia }}</strong>
                                     <br><small class="text-muted">Professor: {{ matricula.materia.professor.nome }}</small>
                                 </div>
-                                <span class="badge bg-info rounded-pill">Ver atividades</span>
+                                <span class="badge bg-info rounded-pill">Ver módulos</span>
                             </div>
                         </a>
                         {% endfor %}
@@ -38,13 +38,14 @@
                     <p class="text-muted">Você ainda não está matriculado em nenhuma matéria.</p>
                     <p>Peça ao seu professor o código da sala para se matricular.</p>
                     {% endif %}
+                    
                     <hr>
                     <div class="d-flex gap-2 mt-3">
                         <a href="{{ url_for('ver_progresso') }}" class="btn btn-outline-primary">
                             📊 Meu Progresso
                         </a>
-                        <a href="{{ url_for('ranking') }}" class="btn btn-outline-warning">
-                            🏆 Ranking
+                        <a href="{{ url_for('matricular_aluno') }}" class="btn btn-outline-success">
+                            ➕ Matricular-se
                         </a>
                     </div>
                 </div>

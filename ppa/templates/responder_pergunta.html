@@ -1,49 +1,35 @@
 {% extends 'index.html' %}
 
 {% block title %}
-<title>Responder Questão</title>
+<title>Responder Pergunta</title>
 {% endblock %}
 
 {% block body %}
 <div class="container py-4">
-    <!-- Barra de progresso estilo Duolingo -->
-    <div class="row mb-4">
-        <div class="col-md-12">
-            <div class="progress" style="height: 10px;">
-                <div class="progress-bar bg-success">
-                     {% if total_questoes and total_questoes > 0 %}{{ (questao_ordem / total_questoes) * 100 }}{% else %}0{% endif %}%
-                </div>
-            </div>
-            <div class="text-center mt-2">
-                <strong>Questão {{ questao_ordem or 1 }} de {{ total_questoes or 0 }}</strong>
-            </div>
-        </div>
-    </div>
-
-    <!-- Card da questão -->
+    <!-- Card da pergunta -->
     <div class="row">
         <div class="col-md-8 offset-md-2">
             <div class="card shadow-lg">
                 <div class="card-header bg-primary text-white text-center py-3">
-                    <h3 class="mb-0">{% if atividade %}{{ atividade.tipo }} - {{ atividade.materia.materia }}{% else %}Atividade{% endif %}</h3>
+                    <h3 class="mb-0">{{ pergunta.modulo.materia.materia }} - {{ pergunta.modulo.nome }}</h3>
                 </div>
                 <div class="card-body p-4">
-                    <h5 class="card-title mb-4">{% if questao %}{{ questao.enunciado }}{% else %}Enunciado não encontrado{% endif %}</h5>
+                    <h5 class="card-title mb-4">{{ pergunta.descricao }}</h5>
 
                     <form action="" method="post">
                         {{ form.csrf_token }}
 
                         <div class="mb-4">
-                            {{ form.alternativa.label(class="form-label fw-bold") }}
+                            {{ form.resposta.label(class="form-label fw-bold") }}
                             <div class="mt-3">
-                                {% for subfield in form.alternativa %}
+                                {% for subfield in form.resposta %}
                                     <div class="form-check mb-2 p-3 border rounded hover-shadow">
                                         {{ subfield(class="form-check-input") }}
                                         {{ subfield.label(class="form-check-label ms-2", style="cursor: pointer;") }}
                                     </div>
                                 {% endfor %}
                             </div>
-                            {% for error in form.alternativa.errors %}
+                            {% for error in form.resposta.errors %}
                                 <small class="text-danger">{{ error }}</small>
                             {% endfor %}
                         </div>

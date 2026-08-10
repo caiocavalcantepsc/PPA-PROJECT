@@ -1,7 +1,6 @@
 from ppa import db, login_manager
 from flask_login import UserMixin
 from datetime import datetime
-from flask_sqlalchemy import UniqueConstraint
 
 @login_manager.user_loader
 def load_user(user_id):
@@ -52,10 +51,10 @@ class Aluno(db.Model, UsuarioMixin):
     __tablename__ = 'aluno'
     
     id_aluno = db.Column(db.Integer, primary_key=True)
-    nome = db.Column(db.String(200), nullable=False)
-    email = db.Column(db.String(200), unique=True, nullable=False)
-    nome_social = db.Column(db.String(200), nullable=False)
-    senha = db.Column(db.String(200), nullable=False)
+    nome = db.Column(db.String(100), nullable=False)
+    email = db.Column(db.String(100), unique=True, nullable=False)
+    nome_social = db.Column(db.String(100), nullable=False)
+    senha = db.Column(db.String(255), nullable=False)
     
     matriculas = db.relationship('Matricula', backref='aluno', lazy=True)
     desempenhos = db.relationship('Desempenho', backref='aluno', lazy=True)
@@ -74,33 +73,35 @@ class Materia(db.Model):
     __tablename__ = 'materia'
     
     id_materia = db.Column(db.Integer, primary_key=True)
-    materia = db.Column(db.String(200), nullable=False)
+    nome_materia = db.Column(db.String(200), nullable=False)
     codigo_sala = db.Column(db.String(200))
     id_professor = db.Column(db.Integer, db.ForeignKey('professor.id_professor'))
-    
-    atividades = db.relationship('Atividade', backref='materia', lazy=True)
+        
     matriculas = db.relationship('Matricula', backref='materia', lazy=True)
 
 class Modulo(db.Model):
     __tablename__ = 'modulo'
 
     id_modulo = db.Column(db.Integer, primary_key=True)
-    nome = db.Column(db.String, nullable=True)
-    descricao = db.Column(db.String, nullable=True)
-    id_materia = db.Column(db.Integer, db.ForeignKey('modulo.id_materia'))
+    nome = db.Column(db.String(100), nullable=True)
+    descricao = db.Column(db.Text, nullable=True)
+    id_materia = db.Column(db.Integer, db.ForeignKey('materia.id_materia'))
 
-    modulos = db.relationship('Materia', backref='modulos', lazy=True)
+    perguntas = db.relationship('Pergunta', backref='modulo', lazy=True)
+
+    materia = db.relationship('Materia', backref='modulos', lazy=True)
 
 class Pergunta(db.Model):
     __tablename__ = 'pergunta'
     
     id_pergunta = db.Column(db.Integer, primary_key=True)
-    opcao = db.Column(db.Enum('A', 'B', 'C', 'D', 'E'), nullable=False)
+    opcoes = db.Column(db.Enum('A', 'B', 'C', 'D', 'E'), nullable=False)
     descricao = db.Column(db.Text)
     nota = db.Column(db.Numeric(5, 2))
     id_modulo = db.Column(db.Integer, db.ForeignKey('modulo.id_modulo'))
     
     desempenhos = db.relationship('Desempenho', backref='pergunta', lazy=True)
+    # modulo = db.relationship('Modulo', backref='perguntas', lazy=True)
 
 class Mensagem(db.Model):
     __tablename__ = 'mensagem'
@@ -116,7 +117,7 @@ class Mensagem(db.Model):
 
 class Matricula(db.Model):
     __tablename__ = 'matricula'
-    __table_args__ = (UniqueConstraint('id_aluno', 'id_materia', name='unique_matricula'))
+    # __table_args__ = (UniqueConstraint('id_aluno', 'id_materia', name='unique_matricula'))
     
     id_matricula = db.Column(db.Integer, primary_key=True)
     id_aluno = db.Column(db.Integer, db.ForeignKey('aluno.id_aluno'), nullable=False)
@@ -135,12 +136,12 @@ class Tentativa(db.Model):
     data_tentativa = db.Column(db.DateTime, default=datetime.now)
     
     aluno = db.relationship('Aluno', backref='tentativas')
-    alternativa = db.relationship('Alternativa', backref='tentativas')
+    # alternativa = db.relationship('Alternativa', backref='tentativas')
 
 
 class Progresso(db.Model):
     __tablename__ = 'progresso'
-    __table_args__ = (UniqueConstraint('id_aluno', 'id_modulo', name='unique_modulo'))
+    # __table_args__ = (UniqueConstraint('id_aluno', 'id_modulo', name='unique_modulo'))
 
     
     id_progresso = db.Column(db.Integer, primary_key=True)
@@ -149,26 +150,8 @@ class Progresso(db.Model):
     nivel = db.Column(db.Integer, default=1)
     xp = db.Column(db.Integer, default=0)
     concluido = db.Column(db.Boolean, default=False)
-
-    # streak_dias = db.Column(db.Integer, default=0)
-    # vidas = db.Column(db.Integer, default=5)
-    # ultimo_acesso = db.Column(db.Date, nullable=True)
-    # ultima_vida_restaurada = db.Column(db.DateTime, nullable=True)
-    # total_atividades_concluidas = db.Column(db.Integer, default=0)
-    # total_acertos = db.Column(db.Integer, default=0)
-    # total_erros = db.Column(db.Integer, default=0)
     
     aluno = db.relationship('Aluno', backref='progresso', uselist=False)
-    
-    # def calcular_nivel(self):
-    #     self.nivel = (self.total_xp // 100) + 1
-    #     return self.nivel
-    
-    # def adicionar_xp(self, xp):
-    #     self.total_xp += xp
-    #     self.calcular_nivel()
-    #     return self.total_xp
-
 
 class Desempenho(db.Model):
     __tablename__ = 'desempenho'
@@ -185,58 +168,3 @@ class Conecta(db.Model):
     id_mensagem = db.Column(db.Integer, db.ForeignKey('mensagem.id_mensagem'), primary_key=True)
     id_aluno = db.Column(db.Integer, db.ForeignKey('aluno.id_aluno'), primary_key=True)
     id_professor = db.Column(db.Integer, db.ForeignKey('professor.id_professor'), primary_key=True)
-
-
-
-# class Questao(db.Model):
-#     __tablename__ = 'questao'
-    
-#     id_questao = db.Column(db.Integer, primary_key=True)
-#     id_atividade = db.Column(db.Integer, db.ForeignKey('atividade.id_atividade'), nullable=False)
-#     enunciado = db.Column(db.Text, nullable=False)
-#     ordem = db.Column(db.Integer, default=0)
-#     created_at = db.Column(db.DateTime, default=datetime.now)
-    
-#     atividade = db.relationship('Atividade', backref='questoes')
-#     alternativas = db.relationship('Alternativa', backref='questao', cascade='all, delete-orphan')
-#     tentativas = db.relationship('Tentativa', backref='questao')
-
-
-# class Alternativa(db.Model):
-#     __tablename__ = 'alternativa'
-    
-#     id_alternativa = db.Column(db.Integer, primary_key=True)
-#     id_questao = db.Column(db.Integer, db.ForeignKey('questao.id_questao'), nullable=False)
-#     texto = db.Column(db.String(500), nullable=False)
-#     correta = db.Column(db.Boolean, default=False)
-#     letra = db.Column(db.CHAR(1), nullable=False)
-    
-#     def get_letra_formatada(self):
-#         return f"{self.letra}) {self.texto}"
-
-
-
-
-# class Conquista(db.Model):
-#     __tablename__ = 'conquista'
-    
-#     id_conquista = db.Column(db.Integer, primary_key=True)
-#     nome = db.Column(db.String(100), nullable=False)
-#     descricao = db.Column(db.String(255), nullable=False)
-#     icone = db.Column(db.String(50), nullable=True)
-#     xp_necessario = db.Column(db.Integer, default=0)
-#     streak_necessario = db.Column(db.Integer, default=0)
-#     acertos_necessarios = db.Column(db.Integer, default=0)
-    
-#     alunos = db.relationship('AlunoConquista', backref='conquista')
-
-
-# class AlunoConquista(db.Model):
-#     """Relacionamento aluno-conquista (N:N)"""
-#     __tablename__ = 'aluno_conquista'
-    
-#     id_aluno = db.Column(db.Integer, db.ForeignKey('aluno.id_aluno'), primary_key=True)
-#     id_conquista = db.Column(db.Integer, db.ForeignKey('conquista.id_conquista'), primary_key=True)
-#     data_obtencao = db.Column(db.DateTime, default=datetime.now)
-    
-#     aluno = db.relationship('Aluno', backref='conquistas_obtidas')
