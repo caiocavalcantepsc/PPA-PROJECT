@@ -7,7 +7,7 @@ Plataforma educacional para ensino de Física, onde professores criam matérias,
 ## 🛠️ Tecnologias
 
 - Python + Flask
-- MariaDB
+- MariaDB/MySql
 - SQLAlchemy
 - Flask-Login / Flask-Bcrypt
 - Bootstrap 5
