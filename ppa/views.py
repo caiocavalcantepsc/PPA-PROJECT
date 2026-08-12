@@ -278,9 +278,24 @@ def ver_progresso():
         flash('Apenas alunos podem ver progresso', 'danger')
         return redirect(url_for('dashboard'))
     
-    progresso = Progresso.query.filter_by(id_aluno=current_user.id_aluno).first()
+    modulo = Modulo.query.first()
+    if not modulo:
+        flash('Nenhum módulo disponível para progresso.', 'warning')
+        return redirect(url_for('dashboard'))
+    
+    progresso = Progresso.query.filter_by(
+        id_aluno=current_user.id_aluno,
+        id_modulo=modulo.id_modulo
+    ).first()
+    
     if not progresso:
-        progresso = Progresso(id_aluno=current_user.id_aluno)
+        progresso = Progresso(
+            id_aluno=current_user.id_aluno,
+            id_modulo=modulo.id_modulo,
+            nivel=1,
+            xp=0,
+            concluido=False
+        )
         db.session.add(progresso)
         db.session.commit()
     

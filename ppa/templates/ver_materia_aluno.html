@@ -1,47 +1,46 @@
-{% extends 'index.html' %}
+{% extends 'base.html' %}
 
 {% block title %}
-<title>{{ materia.materia }} - Aluno</title>
+<title>{{ materia.nome_materia }} - Aluno</title>
 {% endblock %}
 
 {% block body %}
 <div class="container">
-    <div class="row mt-4">
-        <div class="d-flex justify-content-between align-items-center">
-            <h1>{{ materia.materia }}</h1>
-            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Voltar</a>
+    <div class="materia-header">
+        <div class="materia-header-left">
+            <h1 class="materia-title">{{ materia.nome_materia }}</h1>
+            <p class="materia-info">Professor: <strong>{{ materia.professor.nome }}</strong></p>
+            <p class="materia-code">Código da sala: <strong>{{ materia.codigo_sala }}</strong></p>
         </div>
-        <p>Professor: <strong>{{ materia.professor.nome }}</strong></p>
-        <p>Código da sala: <strong>{{ materia.codigo_sala }}</strong></p>
-        <hr>
+        <a href="{{ url_for('dashboard') }}" class="btn-secondary-pill btn-small">
+            ← Voltar
+        </a>
     </div>
 
-    <div class="row">
-        <div class="col-md-12">
-            <div class="card">
-                <div class="card-body">
-                    <h5 class="card-title">Módulos Disponíveis</h5>
-                    
-                    {% if modulos %}
-                    <div class="list-group">
-                        {% for modulo in modulos %}
-                        <div class="list-group-item">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div>
-                                    <strong>{{ modulo.nome }}</strong>
-                                    <br><small>{{ modulo.descricao[:100] }}...</small>
-                                </div>
-                                <a href="{{ url_for('ver_modulo', id=modulo.id_modulo) }}" class="btn btn-sm btn-success">🎯 Ver Módulo</a>
-                            </div>
-                        </div>
-                        {% endfor %}
+    <div class="card materia-card animate-fade-in">
+        <h2 class="card-title">Módulos Disponíveis</h2>
+        
+        {% if modulos %}
+        <div class="topic-list">
+            {% for modulo in modulos %}
+            <div class="modulo-item">
+                <div class="modulo-content">
+                    <div>
+                        <h3 class="modulo-nome">{{ modulo.nome }}</h3>
+                        <p class="modulo-descricao">{{ modulo.descricao[:100] }}</p>
                     </div>
-                    {% else %}
-                    <p class="text-muted">Nenhum módulo disponível ainda.</p>
-                    {% endif %}
+                    <a href="{{ url_for('ver_modulo', id=modulo.id_modulo) }}" class="btn-primary-pill btn-small btn-start">
+                        Ver Módulo
+                    </a>
                 </div>
             </div>
+            {% endfor %}
         </div>
+        {% else %}
+        <div class="empty-state">
+            <p class="text-muted">Nenhum módulo disponível ainda.</p>
+        </div>
+        {% endif %}
     </div>
 </div>
 {% endblock %}

@@ -1,83 +1,111 @@
-<!DOCTYPE html>
-<html lang="pt-br">
+{% extends 'base.html' %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    {% block title %}
-    <title>Plataforma Escolar - Física</title>
-    {% endblock %}
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="shortcut icon" href="{{url_for('static', filename='media/favcom.ico')}}" type="image/x-icon">
-</head>
+{% block title %}
+<title>Plataforma Escolar - Física</title>
+{% endblock %}
 
 {% block body %}
-<body class="d-flex justify-content-center align-items-center vh-100 bg-dark color-light">
 
-    <div class="container shadow-lg p-4 rounded bg-white" style="max-width: 600px;">
+<main class="card card-login animate-fade-in">
+    <div class="login-container">
 
-        <div class="d-flex flex-column justify-content-center align-items-center">
+        {% if current_user.is_authenticated %}
 
-            {% if current_user.is_authenticated %}
+        <h1 class="welcome-title">
+            Ola <strong>{{ current_user.nome.split()[0] }}</strong>!
+        </h1>
+        <p class="splash-subtitle" style="margin-bottom: 24px;">
+            O que voce quer fazer hoje?
+        </p>
 
-            <h1 class="text-center mb-4">
-                Olá <strong>{{current_user.nome}}</strong>, bem vindo à plataforma de Física!
-            </h1>
+        <div class="dashboard-menu" style="width: 100%;">
 
-            <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg mb-3 w-100">
-                Ir para o Dashboard
-            </a>
+            {% if current_user.get_tipo() == 'professor' %}
 
-            <div class="d-flex gap-2">
-                <span class="btn btn-secondary">{{current_user.nome}} ({{current_user.get_tipo()}})</span>
-                <a href="{{url_for('logout')}}" class="btn btn-danger">Sair</a>
+            <div class="menu-section">
+                <p class="menu-section-title">Gerenciar Conteudo</p>
+                <a href="{{ url_for('criar_materia') }}" class="btn-menu-item">Criar Nova Materia</a>
+                <a href="{{ url_for('ver_materia', id=1) }}" class="btn-menu-item">Ver Materias</a>
             </div>
-            
+
+            <div class="menu-divider"></div>
+
+            <div class="menu-section">
+                <p class="menu-section-title">Gerenciar Perguntas</p>
+                <a href="{{ url_for('criar_modulo', materia_id=1) }}" class="btn-menu-item">Criar Modulo</a>
+                <a href="{{ url_for('criar_pergunta', modulo_id=1) }}" class="btn-menu-item">Criar Pergunta</a>
+            </div>
+
             {% else %}
 
-            <h1 class="text-center mb-4">
-                Plataforma de Ensino de Física
-            </h1>
-            <p class="text-center mb-4">Aprenda física de forma interativa com questões e acompanhamento de desempenho</p>
+            <div class="menu-section">
+                <p class="menu-section-title">Minhas Materias</p>
+                <a href="{{ url_for('matricular_aluno') }}" class="btn-menu-item">Matricular-se</a>
+                <a href="{{ url_for('ver_materia_aluno', id=1) }}" class="btn-menu-item">Ver Materias</a>
+            </div>
 
-            <form action="" method="POST" class="row w-100">
-                {{ form.csrf_token }}
-                
-                <div class="mb-3">
-                    {{ form.email.label(class="form-label") }}
-                    {{ form.email(class="form-control") }}
-                </div>
+            <div class="menu-divider"></div>
 
-                <div class="mb-3">
-                    {{ form.senha.label(class="form-label") }}
-                    {{ form.senha(class="form-control") }}
-                </div>
-
-                <div class="mb-3">
-                    {{ form.tipo_usuario.label(class="form-label") }}
-                    {{ form.tipo_usuario(class="form-select") }}
-                </div>
-
-                {{ form.btnSubmit(class="btn btn-primary w-100") }}
-
-                <hr class="my-3">
-                <div class="text-center">
-                    <p>É professor? <a href="{{url_for('cadastro_professor')}}">Cadastre-se como Professor</a></p>
-                    <p>É aluno? <a href="{{url_for('cadastro_aluno')}}">Cadastre-se como Aluno</a></p>
-                </div>
-            </form> 
+            <div class="menu-section">
+                <p class="menu-section-title">Acompanhamento</p>
+                <a href="{{ url_for('ver_progresso') }}" class="btn-menu-item">Meu Progresso</a>
+                <a href="{{ url_for('responder_pergunta', id=1) }}" class="btn-menu-item">Responder Pergunta</a>
+            </div>
 
             {% endif %}
 
         </div>
 
+        <div class="user-badge" style="margin-top: 20px;">
+            <span class="badge-user">
+                {{ current_user.nome }} ({{ current_user.get_tipo() }})
+            </span>
+        </div>
+
+        <a href="{{ url_for('logout') }}" class="btn-logout" style="margin-top: 12px; width: 100%; text-align: center; padding: 12px;">
+            Sair
+        </a>
+
+        {% else %}
+
+        <h1 class="splash-title">
+            Plataforma de <span class="highlight">Ensino</span> de Fisica
+        </h1>
+        <p class="splash-subtitle">
+            Aprenda fisica de forma interativa com questoes e acompanhamento de desempenho
+        </p>
+
+        <form action="" method="POST" class="login-form">
+            {{ form.csrf_token }}
+
+            <div class="form-group">
+                {{ form.email.label() }}
+                {{ form.email(class="input-underline", placeholder="seu@email.com") }}
+            </div>
+
+            <div class="form-group">
+                {{ form.senha.label() }}
+                {{ form.senha(class="input-underline", placeholder="••••••••") }}
+            </div>
+
+            <div class="form-group">
+                {{ form.tipo_usuario.label() }}
+                {{ form.tipo_usuario(class="input-select") }}
+            </div>
+
+            {{ form.btnSubmit(class="btn-primary-pill") }}
+
+            <div class="login-divider"></div>
+
+            <div class="login-links">
+                <p>E professor? <a href="{{ url_for('cadastro_professor') }}">Cadastre-se</a></p>
+                <p>E aluno? <a href="{{ url_for('cadastro_aluno') }}">Cadastre-se</a></p>
+            </div>
+        </form>
+
+        {% endif %}
+
     </div>
+</main>
 
-    {% endblock %}
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-        crossorigin="anonymous"></script>
-</body>
-
-</html>
+{% endblock %}

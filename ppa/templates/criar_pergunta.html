@@ -1,4 +1,4 @@
-{% extends 'index.html' %}
+{% extends 'base.html' %}
 
 {% block title %}
 <title>Criar Pergunta</title>
@@ -6,47 +6,39 @@
 
 {% block body %}
 <div class="container">
-    <div class="row mt-4">
-        <div class="d-flex justify-content-between align-items-center">
-            <h1>Criar Pergunta para: {{ modulo.nome }}</h1>
-            <a href="{{ url_for('ver_modulo', id=modulo.id_modulo) }}" class="btn btn-secondary">Cancelar</a>
+    <div class="card card-form animate-fade-in">
+        <div class="form-header">
+            <h1 class="form-title">Criar Pergunta</h1>
+            <a href="{{ url_for('ver_modulo', id=modulo.id_modulo) }}" class="btn-secondary-pill btn-small">
+                ✕ Cancelar
+            </a>
         </div>
-        <hr>
-    </div>
 
-    <div class="row">
-        <div class="col-md-12">
-            <div class="card">
-                <div class="card-header bg-primary text-white">
-                    <strong>Nova Pergunta</strong>
-                </div>
-                <div class="card-body">
-                    <form action="" method="post">
-                        {{ form.csrf_token }}
+        <p class="form-subtitle">Para o módulo: <strong>{{ modulo.nome }}</strong></p>
 
-                        <div class="mb-3">
-                            {{ form.descricao.label(class="form-label") }}
-                            {{ form.descricao(class="form-control", rows="5", placeholder="Digite o enunciado da pergunta...") }}
-                            <small class="text-muted">Ex: Um corpo de massa 2kg é acelerado a 5m/s². Qual a força aplicada?</small>
-                        </div>
+        <form action="" method="post" class="form-cadastro">
+            {{ form.csrf_token }}
 
-                        <div class="mb-3">
-                            {{ form.opcoes.label(class="form-label") }}
-                            {{ form.opcoes(class="form-select") }}
-                            <small class="text-muted">Qual é a alternativa correta?</small>
-                        </div>
-
-                        <div class="mb-3">
-                            {{ form.nota.label(class="form-label") }}
-                            {{ form.nota(class="form-control", placeholder="Ex: 10.0") }}
-                            <small class="text-muted">Nota máxima da pergunta</small>
-                        </div>
-
-                        {{ form.btnSubmit(class="btn btn-success") }}
-                    </form>
-                </div>
+            <div class="form-group">
+                {{ form.descricao.label() }}
+                {{ form.descricao(class="input-textarea", placeholder="Digite o enunciado da pergunta...", rows="5") }}
+                <small class="text-muted">Ex: Um corpo de massa 2kg é acelerado a 5m/s². Qual a força aplicada?</small>
             </div>
-        </div>
+
+            <div class="form-group">
+                {{ form.opcoes.label() }}
+                {{ form.opcoes(class="input-select") }}
+                <small class="text-muted">Qual é a alternativa correta?</small>
+            </div>
+
+            <div class="form-group">
+                {{ form.nota.label() }}
+                {{ form.nota(class="input-underline", placeholder="Ex: 10.0") }}
+                <small class="text-muted">Nota máxima da pergunta</small>
+            </div>
+
+            {{ form.btnSubmit(class="btn-primary-pill", value="Criar Pergunta") }}
+        </form>
     </div>
 </div>
 {% endblock %}

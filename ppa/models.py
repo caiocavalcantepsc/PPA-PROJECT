@@ -101,7 +101,6 @@ class Pergunta(db.Model):
     id_modulo = db.Column(db.Integer, db.ForeignKey('modulo.id_modulo'))
     
     desempenhos = db.relationship('Desempenho', backref='pergunta', lazy=True)
-    # modulo = db.relationship('Modulo', backref='perguntas', lazy=True)
 
 class Mensagem(db.Model):
     __tablename__ = 'mensagem'
@@ -117,7 +116,6 @@ class Mensagem(db.Model):
 
 class Matricula(db.Model):
     __tablename__ = 'matricula'
-    # __table_args__ = (UniqueConstraint('id_aluno', 'id_materia', name='unique_matricula'))
     
     id_matricula = db.Column(db.Integer, primary_key=True)
     id_aluno = db.Column(db.Integer, db.ForeignKey('aluno.id_aluno'), nullable=False)
@@ -136,14 +134,11 @@ class Tentativa(db.Model):
     data_tentativa = db.Column(db.DateTime, default=datetime.now)
     
     aluno = db.relationship('Aluno', backref='tentativas')
-    # alternativa = db.relationship('Alternativa', backref='tentativas')
 
 
 class Progresso(db.Model):
     __tablename__ = 'progresso'
-    # __table_args__ = (UniqueConstraint('id_aluno', 'id_modulo', name='unique_modulo'))
 
-    
     id_progresso = db.Column(db.Integer, primary_key=True)
     id_aluno = db.Column(db.Integer, db.ForeignKey('aluno.id_aluno'), unique=True, nullable=False)
     id_modulo = db.Column(db.Integer, db.ForeignKey('modulo.id_modulo'), nullable=False)
@@ -152,6 +147,7 @@ class Progresso(db.Model):
     concluido = db.Column(db.Boolean, default=False)
     
     aluno = db.relationship('Aluno', backref='progresso', uselist=False)
+    modulo = db.relationship('Modulo', backref='progressos')
 
 class Desempenho(db.Model):
     __tablename__ = 'desempenho'

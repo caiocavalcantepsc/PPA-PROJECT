@@ -1,4 +1,4 @@
-{% extends 'index.html' %}
+{% extends 'base.html' %}
 
 {% block title %}
 <title>Módulo: {{ modulo.nome }}</title>
@@ -6,74 +6,88 @@
 
 {% block body %}
 <div class="container">
-    <div class="row mt-4">
-        <div class="d-flex justify-content-between align-items-center">
-            <h1>{{ modulo.nome }} - {{ modulo.materia.materia }}</h1>
-            <a href="{{ url_for('ver_materia', id=modulo.id_materia) }}" class="btn btn-secondary">Voltar</a>
+    <div class="modulo-header">
+        <div class="modulo-header-left">
+            <h1 class="modulo-title">{{ modulo.nome }}</h1>
+            <p class="modulo-subtitle">{{ modulo.materia.nome_materia }}</p>
         </div>
-        <hr>
+        <a href="{{ url_for('ver_materia', id=modulo.id_materia) }}" class="btn-secondary-pill btn-small">
+            ← Voltar
+        </a>
     </div>
 
-    <div class="row">
-        <div class="col-md-8">
-            <div class="card mb-4">
-                <div class="card-header">
-                    <strong>Descrição do Módulo</strong>
-                </div>
-                <div class="card-body">
-                    <p>{{ modulo.descricao }}</p>
-                </div>
+    <div class="modulo-grid">
+        <div class="modulo-main">
+            <div class="card modulo-desc-card">
+                <h3 class="card-subtitle">Descrição do Módulo</h3>
+                <p class="modulo-desc-text">{{ modulo.descricao }}</p>
             </div>
 
-            <!-- Perguntas do módulo -->
-            <div class="card">
-                <div class="card-header">
-                    <strong>Perguntas do Módulo</strong>
-                </div>
-                <div class="card-body">
-                    {% if perguntas %}
-                    <div class="list-group">
-                        {% for pergunta in perguntas %}
-                        <div class="list-group-item">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div>
-                                    <strong>Pergunta {{ loop.index }}</strong>
-                                    <br><small>{{ pergunta.descricao[:100] }}...</small>
-                                    <br><small class="text-muted">Opção correta: {{ pergunta.opcoes }}</small>
-                                </div>
-                                <a href="{{ url_for('responder_pergunta', id=pergunta.id_pergunta) }}" class="btn btn-sm btn-success">Responder</a>
-                            </div>
-                        </div>
-                        {% endfor %}
-                    </div>
-                    {% else %}
-                    <p class="text-muted">Nenhuma pergunta cadastrada neste módulo ainda.</p>
+            <div class="card modulo-perguntas-card">
+                <div class="perguntas-header">
+                    <h3 class="card-subtitle">Perguntas do Módulo</h3>
+                    {% if current_user.get_tipo() == 'professor' %}
+                    <a href="{{ url_for('criar_pergunta', modulo_id=modulo.id_modulo) }}" class="btn-primary-pill btn-small">
+                        + Nova Pergunta
+                    </a>
                     {% endif %}
                 </div>
+
+                {% if perguntas %}
+                <div class="perguntas-list">
+                    {% for pergunta in perguntas %}
+                    <div class="pergunta-item">
+                        <div class="pergunta-content">
+                            <div>
+                                <strong class="pergunta-num">Pergunta {{ loop.index }}</strong>
+                                <p class="pergunta-desc">{{ pergunta.descricao[:100] }}...</p>
+                                <small class="pergunta-correta">Opção correta: {{ pergunta.opcoes }}</small>
+                            </div>
+                            {% if current_user.get_tipo() == 'aluno' %}
+                            <a href="{{ url_for('responder_pergunta', id=pergunta.id_pergunta) }}" class="btn-primary-pill btn-small btn-responder">
+                                Responder
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <p class="text-muted">Nenhuma pergunta cadastrada neste módulo ainda.</p>
+                </div>
+                {% endif %}
             </div>
         </div>
 
-        <div class="col-md-4">
-            <div class="card">
-                <div class="card-header">
-                    <strong>Progresso do Aluno</strong>
-                </div>
-                <div class="card-body">
-                    {% set progresso = modulo.progresso %}
-                    {% if progresso %}
-                        <p><strong>Nível:</strong> {{ progresso.nivel }}</p>
-                        <p><strong>XP:</strong> {{ progresso.xp }}</p>
-                        <p><strong>Status:</strong> 
+        <div class="modulo-sidebar">
+            <div class="card modulo-progress-card">
+                <h3 class="card-subtitle">Progresso do Aluno</h3>
+                {% set progresso = modulo.progresso %}
+                {% if progresso %}
+                <div class="progress-details">
+                    <div class="progress-item">
+                        <span class="progress-label">Nível</span>
+                        <span class="progress-value">{{ progresso.nivel }}</span>
+                    </div>
+                    <div class="progress-item">
+                        <span class="progress-label">XP</span>
+                        <span class="progress-value">{{ progresso.xp }}</span>
+                    </div>
+                    <div class="progress-item">
+                        <span class="progress-label">Status</span>
+                        <span class="progress-badge">
                             {% if progresso.concluido %}
-                                <span class="badge bg-success">✅ Concluído</span>
+                            <span class="badge-success">Concluído</span>
                             {% else %}
-                                <span class="badge bg-warning">🔄 Em andamento</span>
+                            <span class="badge-warning">Em andamento</span>
                             {% endif %}
-                        </p>
-                    {% else %}
-                        <p class="text-muted">Nenhum progresso registrado para este módulo.</p>
-                    {% endif %}
+                        </span>
+                    </div>
                 </div>
+                {% else %}
+                <p class="text-muted">Nenhum progresso registrado para este módulo.</p>
+                {% endif %}
             </div>
         </div>
     </div>

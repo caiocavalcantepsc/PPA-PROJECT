@@ -1,57 +1,44 @@
-{% extends 'index.html' %}
+{% extends 'base.html' %}
 
 {% block title %}
 <title>Responder Pergunta</title>
 {% endblock %}
 
 {% block body %}
-<div class="container py-4">
-    <!-- Card da pergunta -->
-    <div class="row">
-        <div class="col-md-8 offset-md-2">
-            <div class="card shadow-lg">
-                <div class="card-header bg-primary text-white text-center py-3">
-                    <h3 class="mb-0">{{ pergunta.modulo.materia.materia }} - {{ pergunta.modulo.nome }}</h3>
-                </div>
-                <div class="card-body p-4">
-                    <h5 class="card-title mb-4">{{ pergunta.descricao }}</h5>
+<div class="container">
+    <div class="quiz-container animate-fade-in">
+        <div class="quiz-card">
+            <div class="quiz-header">
+                <h3 class="quiz-title">{{ pergunta.modulo.materia.nome_materia }} - {{ pergunta.modulo.nome }}</h3>
+            </div>
 
-                    <form action="" method="post">
-                        {{ form.csrf_token }}
+            <div class="quiz-body">
+                <h5 class="quiz-question">{{ pergunta.descricao }}</h5>
 
-                        <div class="mb-4">
-                            {{ form.resposta.label(class="form-label fw-bold") }}
-                            <div class="mt-3">
-                                {% for subfield in form.resposta %}
-                                    <div class="form-check mb-2 p-3 border rounded hover-shadow">
-                                        {{ subfield(class="form-check-input") }}
-                                        {{ subfield.label(class="form-check-label ms-2", style="cursor: pointer;") }}
-                                    </div>
-                                {% endfor %}
-                            </div>
-                            {% for error in form.resposta.errors %}
-                                <small class="text-danger">{{ error }}</small>
+                <form action="" method="post" class="quiz-form">
+                    {{ form.csrf_token }}
+
+                    <div class="quiz-options-group">
+                        <p class="quiz-label">{{ form.resposta.label.text }}</p>
+                        <div class="quiz-options">
+                            {% for subfield in form.resposta %}
+                            <label class="quiz-option">
+                                {{ subfield(class="quiz-radio") }}
+                                <span class="quiz-option-text">{{ subfield.label.text }}</span>
+                            </label>
                             {% endfor %}
                         </div>
+                        {% for error in form.resposta.errors %}
+                        <small class="text-danger">{{ error }}</small>
+                        {% endfor %}
+                    </div>
 
-                        <div class="d-grid gap-2">
-                            {{ form.btnSubmit(class="btn btn-success btn-lg") }}
-                        </div>
-                    </form>
-                </div>
+                    <div class="quiz-submit">
+                        {{ form.btnSubmit(class="btn-primary-pill btn-submit") }}
+                    </div>
+                </form>
             </div>
         </div>
     </div>
 </div>
-
-<style>
-    .hover-shadow:hover {
-        background-color: #f8f9fa;
-        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
-        cursor: pointer;
-    }
-    .form-check-input:checked + .form-check-label {
-        font-weight: bold;
-    }
-</style>
 {% endblock %}

@@ -1,4 +1,4 @@
-{% extends 'index.html' %}
+{% extends 'base.html' %}
 
 {% block title %}
 <title>{{ materia.nome_materia }}</title>
@@ -6,47 +6,49 @@
 
 {% block body %}
 <div class="container">
-    <div class="row mt-4">
-        <div class="d-flex justify-content-between align-items-center">
-            <h1>{{ materia.nome_materia }}</h1>
-            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Voltar</a>
+    <div class="materia-header">
+        <div class="materia-header-left">
+            <h1 class="materia-title">{{ materia.nome_materia }}</h1>
+            <p class="materia-code">Código da sala: <strong>{{ materia.codigo_sala }}</strong></p>
         </div>
-        <p>Código da sala: <strong>{{ materia.codigo_sala }}</strong></p>
-        <hr>
+        <a href="{{ url_for('dashboard') }}" class="btn-secondary-pill btn-small">
+            ← Voltar
+        </a>
     </div>
 
-    <div class="row">
-        <div class="col-md-12">
-            <div class="card">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h5 class="card-title">Módulos</h5>
-                        <a href="{{ url_for('criar_modulo', materia_id=materia.id_materia) }}" class="btn btn-success">+ Novo Módulo</a>
+    <div class="card materia-card animate-fade-in">
+        <div class="materia-actions-top">
+            <h2 class="card-title">Módulos</h2>
+            <a href="{{ url_for('criar_modulo', materia_id=materia.id_materia) }}" class="btn-primary-pill btn-small">
+                + Novo Módulo
+            </a>
+        </div>
+        
+        {% if modulos %}
+        <div class="topic-list">
+            {% for modulo in modulos %}
+            <div class="modulo-item">
+                <div class="modulo-content">
+                    <div>
+                        <h3 class="modulo-nome">{{ modulo.nome }}</h3>
+                        <p class="modulo-descricao">{{ modulo.descricao[:100] }}</p>
                     </div>
-                    
-                    {% if modulos %}
-                    <div class="list-group">
-                        {% for modulo in modulos %}
-                        <div class="list-group-item">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div>
-                                    <strong>{{ modulo.nome }}</strong>
-                                    <br><small class="text-muted">{{ modulo.descricao[:100] }}</small>
-                                </div>
-                                <div class="d-flex gap-2">
-                                    <a href="{{ url_for('ver_modulo', id=modulo.id_modulo) }}" class="btn btn-sm btn-primary">Ver Detalhes</a>
-                                    <a href="{{ url_for('criar_pergunta', modulo_id=modulo.id_modulo) }}" class="btn btn-sm btn-success">+ Pergunta</a>
-                                </div>
-                            </div>
-                        </div>
-                        {% endfor %}
+                    <div class="modulo-actions">
+                        <a href="{{ url_for('ver_modulo', id=modulo.id_modulo) }}" class="btn-secondary-pill btn-small">Ver</a>
+                        <a href="{{ url_for('criar_pergunta', modulo_id=modulo.id_modulo) }}" class="btn-primary-pill btn-small">
+                            + Pergunta
+                        </a>
                     </div>
-                    {% else %}
-                    <p class="text-muted">Nenhum módulo criado ainda.</p>
-                    {% endif %}
                 </div>
             </div>
+            {% endfor %}
         </div>
+        {% else %}
+        <div class="empty-state">
+            <p class="text-muted">Nenhum módulo criado ainda.</p>
+            <p class="text-muted">Clique no botão acima para começar!</p>
+        </div>
+        {% endif %}
     </div>
 </div>
 {% endblock %}

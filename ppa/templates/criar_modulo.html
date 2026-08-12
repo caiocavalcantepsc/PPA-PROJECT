@@ -1,4 +1,4 @@
-{% extends 'index.html' %}
+{% extends 'base.html' %}
 
 {% block title %}
 <title>Criar Módulo</title>
@@ -6,27 +6,30 @@
 
 {% block body %}
 <div class="container">
-    <div class="row mt-4">
-        <h1 class="mt-5">Criar Novo Módulo</h1>
-        <a href="{{ url_for('ver_materia', id=materia.id_materia) }}" class="btn btn-secondary mb-3" style="width: auto;">Voltar para Matéria</a>
-    </div>
-    <div class="row">
-        <form action="" method="post" class="row">
+    <div class="card card-form animate-fade-in">
+        <div class="form-header">
+            <h1 class="form-title">Criar Novo Módulo</h1>
+            <a href="{{ url_for('ver_materia', id=materia.id_materia) }}" class="btn-secondary-pill btn-small">
+                ← Voltar
+            </a>
+        </div>
+
+        <form action="" method="post" class="form-cadastro">
             {{ form.csrf_token }}
 
-            <div class="mb-3">
+            <div class="form-group">
                 {{ form.nome.label() }}
-                {{ form.nome(class="form-control") }}
+                {{ form.nome(class="input-underline", placeholder="Ex: Cinemática, Termologia...") }}
                 <small class="text-muted">Ex: Cinemática, Termologia, Ondulatória, etc.</small>
             </div>
 
-            <div class="mb-3">
+            <div class="form-group">
                 {{ form.descricao.label() }}
-                {{ form.descricao(class="form-control", rows="5") }}
+                {{ form.descricao(class="input-textarea", placeholder="Descreva o conteúdo do módulo...", rows="5") }}
                 <small class="text-muted">Descreva o conteúdo do módulo</small>
             </div>
 
-            {{ form.btnSubmit(class="btn btn-primary mt-3") }}
+            {{ form.btnSubmit(class="btn-primary-pill") }}
         </form>
     </div>
 </div>

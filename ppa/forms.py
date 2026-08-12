@@ -96,20 +96,3 @@ class RespostaForm(FlaskForm):
     btnSubmit = SubmitField('Enviar Resposta')
 
 
-# ==================== FORMS COMENTADOS (NÃO USADOS) ====================
-# As classes abaixo NÃO são usadas porque as tabelas não existem no banco.
-# Mantenha comentadas para referência futura.
-
-# class AlternativaForm(FlaskForm):
-#     letra = SelectField('Letra', choices=[('A', 'A'), ('B', 'B'), ('C', 'C'), ('D', 'D'), ('E', 'E')], validators=[DataRequired()])
-#     texto = StringField('Texto da Alternativa', validators=[DataRequired()])
-#     correta = BooleanField('É a resposta correta?', default=False)
-#     btnSubmit = SubmitField('Adicionar Alternativa')
-
-# class TentativaForm(FlaskForm):
-#     resposta = RadioField('Escolha uma alternativa', choices=[], validators=[DataRequired()])
-#     btnSubmit = SubmitField('Verificar Resposta')
-
-# class AlternativaDinamicaForm(FlaskForm):
-#     alternativas = FieldList(StringField('Alternativa'), min_entries=4, max_entries=5)
-#     btnSubmit = SubmitField('Salvar Questão')

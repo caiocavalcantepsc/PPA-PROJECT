@@ -1,4 +1,4 @@
-{% extends 'index.html' %}
+{% extends 'base.html' %}
 
 {% block title %}
 <title>Cadastro de Aluno</title>
@@ -6,44 +6,44 @@
 
 {% block body %}
 <div class="container">
-    <div class="row mt-4">
-        <h1 class="mt-5">Cadastro de Aluno</h1>
-    </div>
-    <div class="row">
-        <form action="" method="post" class="row">
+    <div class="card card-form animate-fade-in">
+        <h1 class="form-title">Cadastro de Aluno</h1>
+
+        <form action="" method="post" class="form-cadastro">
             {{ form.csrf_token }}
 
-            <div class="mb-3">
+            <div class="form-group">
                 {{ form.nome.label() }}
-                {{ form.nome(class="form-control") }}
+                {{ form.nome(class="input-underline", placeholder="Digite seu nome completo") }}
             </div>
 
-            <div class="mb-3">
+            <div class="form-group">
                 {{ form.email.label() }}
-                {{ form.email(class="form-control") }}
+                {{ form.email(class="input-underline", placeholder="seu@email.com") }}
             </div>
 
-            <div class="mb-3">
+            <div class="form-group">
                 {{ form.nome_social.label() }}
-                {{ form.nome_social(class="form-control") }}
+                {{ form.nome_social(class="input-underline", placeholder="Como você quer ser chamado(a)?") }}
                 <small class="text-muted">Como você quer ser chamado(a)?</small>
             </div>
 
-            <div class="mb-3">
+            <div class="form-group">
                 {{ form.senha.label() }}
-                {{ form.senha(class="form-control") }}
+                {{ form.senha(class="input-underline", placeholder="••••••••") }}
             </div>
 
-            <div class="mb-3">
+            <div class="form-group">
                 {{ form.confirmacao_senha.label() }}
-                {{ form.confirmacao_senha(class="form-control") }}
+                {{ form.confirmacao_senha(class="input-underline", placeholder="••••••••") }}
             </div>
 
-            {{ form.btnSubmit(class="btn btn-primary mt-3") }}
+            {{ form.btnSubmit(class="btn-primary-pill") }}
 
+            <div class="login-links" style="margin-top: 16px;">
+                <p>Já tem cadastro? <a href="{{ url_for('login') }}">Faça login</a></p>
+            </div>
         </form>
-        <br>
-        <p>Já tem cadastro? <a href="{{ url_for('login') }}">Faça login</a></p>
     </div>
 </div>
 {% endblock %}

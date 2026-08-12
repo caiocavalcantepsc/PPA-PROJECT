@@ -1,4 +1,4 @@
-{% extends 'index.html' %}
+{% extends 'base.html' %}
 
 {% block title %}
 <title>Criar Matéria</title>
@@ -6,27 +6,30 @@
 
 {% block body %}
 <div class="container">
-    <div class="row mt-4">
-        <h1 class="mt-5">Criar Nova Matéria</h1>
-        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary mb-3" style="width: auto;">Voltar ao Dashboard</a>
-    </div>
-    <div class="row">
-        <form action="" method="post" class="row">
+    <div class="card card-form animate-fade-in">
+        <div class="form-header">
+            <h1 class="form-title">Criar Nova Matéria</h1>
+            <a href="{{ url_for('dashboard') }}" class="btn-secondary-pill btn-small">
+                ← Voltar
+            </a>
+        </div>
+
+        <form action="" method="post" class="form-cadastro">
             {{ form.csrf_token }}
 
-            <div class="mb-3">
+            <div class="form-group">
                 {{ form.materia.label() }}
-                {{ form.materia(class="form-control") }}
+                {{ form.materia(class="input-underline", placeholder="Ex: Física - Mecânica") }}
                 <small class="text-muted">Ex: Física - Mecânica, Física - Ondulatória, etc.</small>
             </div>
 
-            <div class="mb-3">
+            <div class="form-group">
                 {{ form.codigo_sala.label() }}
-                {{ form.codigo_sala(class="form-control") }}
+                {{ form.codigo_sala(class="input-underline", placeholder="Digite um código único") }}
                 <small class="text-muted">Código único para alunos se matricularem</small>
             </div>
 
-            {{ form.btnSubmit(class="btn btn-primary mt-3") }}
+            {{ form.btnSubmit(class="btn-primary-pill") }}
         </form>
     </div>
 </div>

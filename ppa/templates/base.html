@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% block title %}
+    <title>ELÉTRICOS</title>
+    {% endblock %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='media/favcom.ico') }}" type="image/x-icon">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">⚡ <span>ELÉTRICOS</span></div>
+            <div class="header-actions">
+                {% if current_user.is_authenticated %}
+                <span class="text-muted">{{ current_user.nome.split()[0] }}</span>
+                <a href="{{ url_for('logout') }}" class="btn-logout">Sair</a>
+                {% endif %}
+            </div>
+        </header>
+
+        {% block body %}
+        {% endblock %}
+
+        <footer class="footer">
+            ⚡ ELÉTRICOS - Plataforma de ensino de física
+        </footer>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
