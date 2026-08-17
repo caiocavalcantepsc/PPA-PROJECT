@@ -18,6 +18,10 @@
             O que voce quer fazer hoje?
         </p>
 
+        <div class="mascote-wrapper">
+            <img src="../static/media/mascote.png" alt="Mascote Elétricos" class="mascote-bounce">
+        </div>
+
         <div class="dashboard-menu" style="width: 100%;">
 
             {% if current_user.get_tipo() == 'professor' %}
@@ -74,6 +78,10 @@
         <p class="splash-subtitle">
             Aprenda fisica de forma interativa com questoes e acompanhamento de desempenho
         </p>
+
+        <div class="mascote-wrapper">
+            <img src="../static/media/mascote.png" alt="Mascote Elétricos" class="mascote-bounce">
+        </div>
 
         <form action="" method="POST" class="login-form">
             {{ form.csrf_token }}
