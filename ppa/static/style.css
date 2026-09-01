@@ -29,6 +29,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  text-decoration: none;
 }
 
 html {
@@ -218,11 +219,16 @@ p {
   background: var(--primary-purple-light);
   color: var(--primary-purple-dark);
   font-family: 'Nunito', sans-serif;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 900;
   cursor: pointer;
   transition: all 0.2s ease;
 }
+
+.btn-secondary-pill a{
+  text-decoration: none;
+}
+
 
 .btn-secondary-pill:hover {
   background: var(--primary-purple);
@@ -375,7 +381,6 @@ p {
 }
 
 .card:hover {
-  transform: translateY(-2px);
   box-shadow: 0px 12px 28px rgba(124, 58, 237, 0.12);
 }
 
@@ -393,7 +398,6 @@ p {
 }
 
 .topic-card:hover {
-  transform: translateX(4px);
   box-shadow: 0px 8px 24px rgba(124, 58, 237, 0.12);
 }
 
@@ -758,6 +762,8 @@ p {
   font-size: 24px;
   font-weight: 800;
   color: var(--text-title);
+  text-align: center;
+
 }
 
 .progress-title {
@@ -818,7 +824,7 @@ p {
 
 .dashboard-header {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   padding: 16px 0 20px;
 }
@@ -860,7 +866,13 @@ p {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
+  place-content: center;
 }
+
+.dashboard-actions a{
+  text-decoration: none;
+}
+
 
 .dashboard-actions-top {
   display: flex;

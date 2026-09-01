@@ -1,7 +1,3 @@
-// ============================================
-// 🎮 P.A.D. - INTERAÇÕES GAMIFICADAS
-// ============================================
-
 document.addEventListener('DOMContentLoaded', function() {
 
     // ============================================
@@ -184,6 +180,4 @@ document.addEventListener('DOMContentLoaded', function() {
             card.style.opacity = '1';
         }, 100 * (index + 1));
     });
-
-    console.log('🎮 P.A.D. Gamificado carregado com sucesso!');
 });

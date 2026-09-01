@@ -41,7 +41,7 @@
                             <div>
                                 <strong class="pergunta-num">Pergunta {{ loop.index }}</strong>
                                 <p class="pergunta-desc">{{ pergunta.descricao[:100] }}...</p>
-                                <small class="pergunta-correta">Opção correta: {{ pergunta.opcoes }}</small>
+                                <!-- <small class="pergunta-correta">Opção correta: {{ pergunta.opcoes }}</small> -->
                             </div>
                             {% if current_user.get_tipo() == 'aluno' %}
                             <a href="{{ url_for('responder_pergunta', id=pergunta.id_pergunta) }}" class="btn-primary-pill btn-small btn-responder">

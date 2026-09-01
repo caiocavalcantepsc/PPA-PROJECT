@@ -7,8 +7,7 @@
 {% block body %}
 <div class="container">
     <div class="dashboard-header">
-        <h1 class="dashboard-title">Olá, {{ current_user.nome }}!</h1>
-        <a href="{{ url_for('logout') }}" class="btn-logout">Sair</a>
+        <h1 class="dashboard-title">Olá, {{ current_user.nome.split()[0] }} {{ current_user.nome.split()[1] }}!</h1>
     </div>
 
     <div class="card dashboard-card animate-fade-in">
