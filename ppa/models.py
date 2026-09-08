@@ -145,6 +145,8 @@ class Progresso(db.Model):
     nivel = db.Column(db.Integer, default=1)
     xp = db.Column(db.Integer, default=0)
     concluido = db.Column(db.Boolean, default=False)
+    dias_seguidos = db.Column(db.Integer, default=0)
+    ultima_atividade = db.Column(db.Date, nullable=True)
     
     aluno = db.relationship('Aluno', backref='progresso', uselist=False)
     modulo = db.relationship('Modulo', backref='progressos')

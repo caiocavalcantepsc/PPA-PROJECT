@@ -3,6 +3,7 @@ from flask import render_template, url_for, request, redirect, flash
 from ppa.forms import LoginForm, CadastroProfessorForm, CadastroAlunoForm, MateriaForm, ModuloForm, PerguntaForm, RespostaForm
 from ppa.models import Professor, Aluno, Materia, Modulo, Pergunta, Matricula, Desempenho, Progresso, Tentativa
 from flask_login import login_user, logout_user, current_user, login_required
+from datetime import date, timedelta    
 
 
 @app.route('/', methods=['GET', 'POST'])
@@ -74,7 +75,10 @@ def dashboard():
         return render_template('dashboard_professor.html', materias=materias)
     else:
         matriculas = Matricula.query.filter_by(id_aluno=current_user.id_aluno).all()
-        return render_template('dashboard_aluno.html', matriculas=matriculas)
+        progresso = Progresso.query.filter_by(id_aluno=current_user.id_aluno).first()
+        if not progresso:
+            progresso = None
+        return render_template('dashboard_aluno.html', matriculas=matriculas, progresso=progresso)
 
 
 @app.route('/materia/criar/', methods=['GET', 'POST'])
@@ -189,6 +193,66 @@ def criar_pergunta(modulo_id):
     return render_template('criar_pergunta.html', form=form, modulo=modulo)
 
 
+# @app.route('/pergunta/<int:id>/responder/', methods=['GET', 'POST'])
+# @login_required
+# def responder_pergunta(id):
+#     if not isinstance(current_user, Aluno):
+#         flash('Apenas alunos podem responder', 'danger')
+#         return redirect(url_for('dashboard'))
+    
+#     pergunta = Pergunta.query.get_or_404(id)
+    
+#     matricula = Matricula.query.filter_by(id_aluno=current_user.id_aluno, id_materia=pergunta.modulo.id_materia).first()
+#     if not matricula:
+#         flash('Você não está matriculado nesta matéria', 'danger')
+#         return redirect(url_for('dashboard'))
+    
+#     form = RespostaForm()
+    
+#     if form.validate_on_submit():
+#         resposta = form.resposta.data
+        
+#         correta = (resposta == pergunta.opcoes)
+        
+#         tentativa = Tentativa(
+#             id_aluno=current_user.id_aluno,
+#             id_pergunta=id,
+#             resposta=resposta,
+#             correta=correta,
+#             pontuacao=10 if correta else 0
+#         )
+#         db.session.add(tentativa)
+        
+#         desempenho = Desempenho.query.filter_by(id_aluno=current_user.id_aluno, id_pergunta=id).first()
+#         if not desempenho:
+#             desempenho = Desempenho(
+#                 id_aluno=current_user.id_aluno,
+#                 id_pergunta=id,
+#                 nota=10 if correta else 0,
+#                 status='Concluida'
+#             )
+#             db.session.add(desempenho)
+#         else:
+#             desempenho.nota = 10 if correta else 0
+        
+#         db.session.commit()
+        
+#         if correta:
+#             flash('✅ Resposta correta!', 'success')
+#         else:
+#             flash('❌ Resposta incorreta. A opção correta era: ' + pergunta.opcoes, 'danger')
+        
+#         return redirect(url_for('ver_modulo', id=pergunta.id_modulo))
+    
+#     if form.validate_on_submit():
+#         correta = (resposta == pergunta.opcoes)
+        
+#         dias = atualizar_dias(current_user)
+#         xp_ganho = calcular_xp_ganho(correta, dias)
+#         conquista = verificar_conquista_dias(dias)
+    
+#     return render_template('responder_pergunta.html', form=form, pergunta=pergunta)
+
 @app.route('/pergunta/<int:id>/responder/', methods=['GET', 'POST'])
 @login_required
 def responder_pergunta(id):
@@ -207,15 +271,20 @@ def responder_pergunta(id):
     
     if form.validate_on_submit():
         resposta = form.resposta.data
-        
         correta = (resposta == pergunta.opcoes)
+        dias = atualizar_dias(current_user)
+        xp_ganho = calcular_xp_ganho(correta, dias)
+        conquista = verificar_conquista_dias(dias)
+        
+        if conquista:
+            flash(f'🏆 {conquista}', 'success')
         
         tentativa = Tentativa(
             id_aluno=current_user.id_aluno,
             id_pergunta=id,
             resposta=resposta,
             correta=correta,
-            pontuacao=10 if correta else 0
+            pontuacao=xp_ganho 
         )
         db.session.add(tentativa)
         
@@ -231,12 +300,16 @@ def responder_pergunta(id):
         else:
             desempenho.nota = 10 if correta else 0
         
+        progresso = Progresso.query.filter_by(id_aluno=current_user.id_aluno).first()
+        if progresso:
+            progresso.xp += xp_ganho
+        
         db.session.commit()
         
         if correta:
-            flash('✅ Resposta correta!', 'success')
+            flash(f'✅ Resposta correta! +{xp_ganho} XP 🔥 {dias} dias seguidos!', 'success')
         else:
-            flash('❌ Resposta incorreta. A opção correta era: ' + pergunta.opcoes, 'danger')
+            flash(f'❌ Resposta incorreta. Dias seguidos: {dias}', 'danger')
         
         return redirect(url_for('ver_modulo', id=pergunta.id_modulo))
     
@@ -300,6 +373,53 @@ def ver_progresso():
         db.session.commit()
     
     return render_template('progresso.html', progresso=progresso, conquistas=[])
+
+
+def atualizar_dias(aluno):
+    """Atualiza a ofensiva do aluno após uma atividade"""
+    hoje = date.today()
+    progresso = Progresso.query.filter_by(id_aluno=aluno.id_aluno).first()
+    
+    if not progresso:
+        progresso = Progresso(
+            id_aluno=aluno.id_aluno,
+            dias_seguidos=1,
+            ultima_atividade=hoje
+        )
+        db.session.add(progresso)
+        db.session.commit()
+        return 1
+    
+    if progresso.ultima_atividade == hoje:
+        return progresso.dias_seguidos
+    
+    elif progresso.ultima_atividade == hoje - timedelta(days=1):
+        progresso.dias_seguidos += 1
+    else:
+        progresso.dias_seguidos = 1
+    
+    progresso.ultima_atividade = hoje
+    db.session.commit()
+    return progresso.dias_seguidos
+
+
+def calcular_xp_ganho(acertou, dias):
+    """Calcula XP com bônus de dias"""
+    xp_base = 10 if acertou else 2
+    bonus = min(dias // 7, 5)
+    return xp_base + bonus
+
+
+def verificar_conquista_dias(dias):
+    """Verifica conquistas por dias"""
+    if dias == 7:
+        return "🔥 7 dias seguidos!"
+    elif dias == 30:
+        return "🏆 30 dias seguidos!"
+    elif dias == 100:
+        return "👑 100 dias seguidos!"
+    return None
+
 
 @app.route('/materia/aluno/<int:id>/')
 @login_required

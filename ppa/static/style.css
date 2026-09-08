@@ -609,6 +609,21 @@ p {
   padding: 20px;
 }
 
+.stat-card-warning {
+    background: var(--accent-yellow);
+    color: #2E1065;
+}
+
+.stat-card-warning .stat-value {
+    color: #2E1065;
+    animation: flamePulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes flamePulse {
+    0% { transform: scale(1) rotate(-2deg); }
+    100% { transform: scale(1.08) rotate(2deg); }
+}
+
 .quiz-card {
   background: var(--card-bg);
   border-radius: var(--radius-card);
